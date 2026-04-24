@@ -1,0 +1,119 @@
+/* ============================================================
+   GALLERY PAGE STYLES
+   ============================================================ */
+
+.header {
+  position: relative;
+  background: var(--forest-dark);
+  padding: 140px var(--section-px) 80px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.headerBg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 60%, #1B2B1F 0%, #0B1410 60%, #060806 100%);
+}
+
+.headerContent {
+  position: relative;
+  z-index: 2;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.headingText { display: inline; }
+
+.instaLink {
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  transition: color var(--transition-base);
+  text-decoration: none;
+}
+
+.instaLink:hover { color: var(--gold-light); }
+
+/* Masonry */
+.gallery {
+  background: var(--forest-dark);
+  padding: 0 var(--section-px) 80px;
+}
+
+.masonryGrid {
+  columns: 3;
+  column-gap: 12px;
+}
+
+.galleryItem {
+  break-inside: avoid;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  outline: 2px solid transparent;
+  transition: outline-color var(--transition-base), transform var(--transition-base);
+}
+
+.galleryItem:hover {
+  outline-color: rgba(200, 169, 110, 0.5);
+  transform: scale(1.02);
+}
+
+.galleryItem:focus-visible {
+  outline-color: var(--gold);
+}
+
+.itemBg {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--transition-slow);
+}
+
+.galleryItem:hover .itemBg {
+  transform: scale(1.04);
+}
+
+.itemOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+}
+
+.itemLabel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .masonryGrid { columns: 2; }
+}
+
+@media (max-width: 500px) {
+  .masonryGrid { columns: 1; }
+}
+
+/* Lightbox fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

@@ -1,0 +1,63 @@
+/* ============================================================
+   MENU TABS STYLES
+   ============================================================ */
+
+.wrapper {
+  position: sticky;
+  top: 72px;
+  z-index: 50;
+  background: rgba(11, 20, 16, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200, 169, 110, 0.12);
+}
+
+.scrollTrack {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0 var(--section-px);
+}
+
+.scrollTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 18px 24px;
+  position: relative;
+  transition: color var(--transition-base);
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--cream);
+}
+
+.tab.active {
+  color: var(--gold);
+}
+
+/* Animated underline bar */
+.indicator {
+  position: absolute;
+  bottom: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}

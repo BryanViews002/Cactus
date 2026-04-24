@@ -1,0 +1,301 @@
+/* ============================================================
+   RESERVATION FORM STYLES
+   ============================================================ */
+
+.formWrapper {
+  width: 100%;
+}
+
+/* Progress steps */
+.progress {
+  display: flex;
+  align-items: center;
+  margin-bottom: 48px;
+  gap: 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  position: relative;
+}
+
+.stepCircle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(200, 169, 110, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--cream-ghost);
+  background: transparent;
+  transition:
+    border-color var(--transition-base),
+    background var(--transition-base),
+    color var(--transition-base);
+  position: relative;
+  z-index: 2;
+}
+
+.step.active .stepCircle,
+.step.done .stepCircle {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--black);
+}
+
+.stepLabel {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream-ghost);
+  text-align: center;
+  white-space: nowrap;
+  transition: color var(--transition-base);
+}
+
+.step.active .stepLabel,
+.step.done .stepLabel {
+  color: var(--gold);
+}
+
+/* Connector line between steps */
+.stepConnector {
+  flex: 1;
+  height: 1px;
+  background: rgba(200, 169, 110, 0.15);
+  margin-bottom: 24px;
+  transition: background var(--transition-base);
+}
+
+.stepConnector.filled {
+  background: var(--gold);
+}
+
+/* Step panels */
+.panel {
+  animation: slideInRight 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(30px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+.panelOut {
+  animation: slideOutLeft 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideOutLeft {
+  from { transform: translateX(0);     opacity: 1; }
+  to   { transform: translateX(-30px); opacity: 0; }
+}
+
+/* Inputs */
+.field {
+  margin-bottom: 20px;
+}
+
+.label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-ghost);
+  margin-bottom: 8px;
+}
+
+.input,
+.select,
+.textarea {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(200, 169, 110, 0.18);
+  border-radius: var(--radius-sm);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 14px 18px;
+  width: 100%;
+  outline: none;
+  transition: border-color var(--transition-base);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: rgba(200, 169, 110, 0.55);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--cream-ghost);
+}
+
+.select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237A6540' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  cursor: pointer;
+}
+
+.select option {
+  background: var(--forest-deep);
+  color: var(--cream);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+.error {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--gold);
+  margin-top: 6px;
+  display: block;
+  letter-spacing: 0.02em;
+}
+
+/* Buttons */
+.submitBtn {
+  width: 100%;
+  padding: 16px;
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background var(--transition-base);
+}
+
+.submitBtn:hover {
+  background: var(--gold-light);
+}
+
+.backBtn {
+  background: none;
+  border: none;
+  color: var(--cream-dim);
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 20px;
+  transition: color var(--transition-base);
+}
+
+.backBtn:hover {
+  color: var(--gold);
+}
+
+/* Confirmation */
+.confirmWrap {
+  text-align: center;
+  padding: 24px 0;
+}
+
+.checkmarkSvg {
+  margin: 0 auto 32px;
+  display: block;
+}
+
+.checkCircle {
+  stroke: var(--gold);
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: drawCircle 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards;
+}
+
+@keyframes drawCircle {
+  to { stroke-dashoffset: 0; }
+}
+
+.checkTick {
+  stroke: var(--gold);
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: drawTick 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.7s forwards;
+}
+
+@keyframes drawTick {
+  to { stroke-dashoffset: 0; }
+}
+
+.confirmHeading {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 300;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.confirmMsg {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--cream-dim);
+  line-height: 1.8;
+  max-width: 400px;
+  margin: 0 auto 32px;
+}
+
+.summaryCard {
+  border: 1px solid rgba(200, 169, 110, 0.2);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: left;
+  margin: 0 auto 32px;
+  max-width: 360px;
+  background: rgba(200, 169, 110, 0.03);
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(200, 169, 110, 0.06);
+}
+
+.summaryRow:last-child {
+  border-bottom: none;
+}
+
+.summaryKey {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-ghost);
+}
+
+.summaryVal {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--cream);
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
